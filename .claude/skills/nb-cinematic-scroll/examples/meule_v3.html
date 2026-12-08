@@ -1,0 +1,273 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MEULE · Chalet-restaurant</title>
+<meta name="description" content="MEULE, chalet-restaurant fictif à Champlan : raclette au feu de bois et fondue moitié-moitié. Démonstration NB Digital.">
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf);font-display:block}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:InterL;src:url(fonts/Inter-Regular.otf);font-weight:400;font-display:swap}
+@font-face{font-family:InterL;src:url(fonts/Inter-Medium.otf);font-weight:500;font-display:swap}
+:root{--bord:#4A0F1C;--bord2:#2B0610;--jaune:#F2B124;--moutarde:#D9A64A;--brun:#3A2214;--creme:#F1E7D5;--sapin:#1E3A2F;--sapin2:#122823;--nuit:#120A0C}
+*{box-sizing:border-box}html{background:var(--bord2)}body{margin:0;color:var(--creme);font-family:InterL,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+/* ---------- expérience pilotée ---------- */
+#exp{position:relative;height:100svh;overflow:hidden;background:var(--bord2)}
+.sq{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:transform,filter}
+.sq.on{opacity:1}
+#drip{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.word{position:absolute;left:0;right:0;text-align:center;margin:0;font-family:Anton,Impact,sans-serif;line-height:.8;white-space:nowrap;z-index:4;pointer-events:none;letter-spacing:-.005em}
+.word{overflow:hidden;padding-top:.04em}
+.word span{display:inline-block;will-change:transform}
+#wM{top:7vh;font-size:min(27vw,46vh);color:var(--jaune)}
+#wR{top:5vh;font-size:min(18vw,33vh);color:var(--brun)}
+#wF{top:6vh;font-size:min(21vw,38vh);color:var(--creme)}
+nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 36px;font:500 13px InterL;transition:color .4s}
+nav .logo{font:24px Anton;letter-spacing:.05em}
+nav .links a{text-decoration:none;margin-left:22px;opacity:.85}
+nav .btn{background:currentColor;padding:9px 16px;border-radius:99px;opacity:1!important}nav .btn b{color:var(--bord);font-weight:500}nav.dk .btn b{color:var(--creme)}
+.cap{position:absolute;z-index:8;max-width:min(400px,30vw);opacity:0;pointer-events:none}
+.cap .k{font:500 11px InterL;letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin-bottom:12px}
+.cap h2{font:400 clamp(26px,2.4vw,42px)/1.08 Fraunces,Georgia,serif;margin:0 0 12px}
+.cap p{margin:0;font-size:15px;line-height:1.55;opacity:.9}
+.cap .price{margin-top:14px;font:500 13px InterL;display:flex;gap:10px;align-items:baseline}.cap .price b{font:24px Anton;letter-spacing:.03em}
+#c0{left:36px;bottom:56px}#cR{left:36px;bottom:56px;color:var(--brun)}#cN{left:36px;top:110px;color:var(--brun)}#cF{right:36px;bottom:56px;text-shadow:0 2px 18px rgba(10,20,16,.55)}
+.hud{position:absolute;left:36px;top:50%;transform:translateY(-50%);z-index:9;display:grid;gap:12px;font:500 10.5px InterL;letter-spacing:.16em;text-transform:uppercase}
+.hud div{display:flex;align-items:center;gap:10px;opacity:.38;transition:opacity .3s}.hud div.on{opacity:1}.hud i{width:18px;height:1px;background:currentColor;display:block;transition:width .3s}.hud div.on i{width:34px}
+#bar{position:absolute;left:36px;right:36px;bottom:24px;height:1px;background:currentColor;opacity:.25;z-index:9}#barI{position:absolute;left:36px;bottom:24px;height:1px;width:0;background:currentColor;z-index:9}
+.sign{position:absolute;right:36px;top:76px;z-index:9;font:11px InterL;opacity:.6}
+#hint{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:9;font:500 10px InterL;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+#hint i{display:block;width:1px;height:28px;background:currentColor;margin:8px auto 0;animation:h 2s ease-in-out infinite;transform-origin:top}
+@keyframes h{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+#load{position:absolute;inset:0;z-index:30;background:var(--bord2);display:grid;place-items:center;transition:opacity .6s}
+#load div{font:24px Anton;letter-spacing:.06em;color:var(--jaune)}#load p{font:500 10px InterL;letter-spacing:.22em;text-transform:uppercase;opacity:.6;text-align:center;margin:10px 0 0}
+/* ---------- cave ---------- */
+#cave{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 70% 45%,#3b0d18 0%,#1d070c 55%,#120a0c 100%);display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;transition:background .8s}
+#cave .txt{padding:0 6vw;max-width:620px;z-index:2}
+#cave .k{font:500 11px InterL;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+#cave h2{font:400 clamp(34px,4vw,64px)/1.02 Fraunces,serif;margin:14px 0 26px}
+#wName{font:clamp(40px,5vw,84px)/.9 Anton;letter-spacing:.01em;color:var(--jaune);margin:0}
+#wAoc{font:500 12px InterL;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:10px 0 18px}
+#wNotes{font:400 19px/1.45 Fraunces,serif;margin:0 0 10px;max-width:32ch}#wAcc{font-size:14px;opacity:.8;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips button{font:500 12px InterL;color:var(--creme);background:transparent;border:1px solid rgba(241,231,213,.25);padding:9px 14px;border-radius:99px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.chips button em{width:10px;height:10px;border-radius:50%;display:block}
+.chips button[aria-pressed=true]{background:var(--creme);color:var(--nuit)}
+.bottle{position:relative;height:100svh;display:grid;place-items:center;cursor:grab;touch-action:pan-y}
+#bCv{height:min(86svh,900px);aspect-ratio:560/862;max-width:100%}
+.rot{position:absolute;bottom:7svh;left:50%;transform:translateX(-50%);font:500 10px InterL;letter-spacing:.2em;text-transform:uppercase;opacity:.55;white-space:nowrap}
+/* ---------- réservation ---------- */
+#resa{background:var(--jaune);color:var(--brun);padding:12vh 6vw;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:start}
+#resa h2{font:clamp(54px,8vw,140px)/.86 Anton;margin:0;letter-spacing:-.005em}
+#resa .lead{font:400 21px/1.4 Fraunces,serif;max-width:30ch;margin:22px 0 0}
+.ticket{background:var(--creme);border-radius:18px;padding:30px;position:relative;box-shadow:0 30px 60px -30px rgba(58,34,20,.45)}
+.ticket:before,.ticket:after{content:"";position:absolute;top:calc(100% - 118px);width:28px;height:28px;border-radius:50%;background:var(--jaune)}.ticket:before{left:-14px}.ticket:after{right:-14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+label{display:grid;gap:6px;font:500 11px InterL;letter-spacing:.12em;text-transform:uppercase}
+input,select{font:16px InterL;color:var(--brun);background:transparent;border:0;border-bottom:1.5px solid rgba(58,34,20,.3);padding:8px 0;border-radius:0;outline:none}
+input:focus,select:focus{border-color:var(--brun)}
+.seg{display:flex;gap:8px}.seg button{flex:1;font:500 14px InterL;padding:12px;border-radius:12px;border:1.5px solid rgba(58,34,20,.25);background:transparent;color:var(--brun);cursor:pointer}.seg button[aria-pressed=true]{background:var(--brun);color:var(--creme);border-color:var(--brun)}
+.cut{border-top:2px dashed rgba(58,34,20,.25);margin:26px -30px 22px}
+.go{width:100%;font:22px Anton;letter-spacing:.04em;background:var(--bord);color:var(--creme);border:0;border-radius:12px;padding:16px;cursor:pointer}
+.small{font-size:12px;opacity:.7;margin-top:10px}
+#ok{display:none;font:400 20px/1.4 Fraunces,serif}#ok b{font:30px Anton;display:block;margin-bottom:8px}
+footer{background:var(--nuit);padding:40px 6vw;display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+/* ---------- mouvement réduit ---------- */
+#static{display:none}
+@media (prefers-reduced-motion:reduce){#exp{display:none}#static{display:block}#hint i{animation:none}}
+#static figure{margin:0;position:relative}#static img{width:100%;display:block}#static figcaption{padding:24px 6vw 40px}
+/* ---------- mobile ---------- */
+@media (max-width:760px){nav{padding:16px 18px}nav .links a:not(.btn){display:none}.hud{display:none}
+ .cap{max-width:none;left:18px!important;right:18px!important;bottom:48px!important;text-align:left!important}.cap h2{font-size:26px}.cap p{font-size:14px}
+ #bar,#barI{left:18px;right:18px}.sign{right:18px;top:60px}
+ #wM,#wR,#wF{top:11vh}#cN{top:auto!important}
+ #cave{grid-template-columns:1fr;padding-top:10vh}#cave .bottle{height:70svh;order:-1}#bCv{height:66svh}
+ #resa{grid-template-columns:1fr;padding:10vh 18px}.row{grid-template-columns:1fr}}
+</style></head><body>
+<section id="exp" aria-label="Raclette et fondue, de la meule à l'assiette">
+ <canvas class="sq" id="sHero" role="img" aria-label="La demi-meule chauffe et commence à couler"></canvas>
+ <canvas class="sq" id="sIng" role="img" aria-label="Les ingrédients tombent dans l'assiette"></canvas>
+ <canvas class="sq" id="sNap" role="img" aria-label="Le fromage fondu nappe les pommes de terre"></canvas>
+ <canvas class="sq" id="sFon" role="img" aria-label="Une fourchette plonge le pain dans la fondue"></canvas>
+ <canvas id="drip" aria-hidden="true"></canvas>
+ <h1 class="word" id="wM" aria-label="Meule">MEULE</h1>
+ <p class="word" id="wR" aria-hidden="true">RACLETTE</p>
+ <p class="word" id="wF" aria-hidden="true">FONDUE</p>
+ <nav id="nav"><span class="logo">MEULE</span><span class="links"><a href="#exp">Raclette</a><a href="#exp">Fondue</a><a href="#cave">Cave</a><a class="btn" href="#resa"><b>Réserver</b></a></span></nav>
+ <div class="sign">Restaurant fictif · démonstration NB Digital</div>
+ <div class="hud" id="hud" aria-hidden="true"><div><i></i>La meule</div><div><i></i>L'assiette</div><div><i></i>Le nappage</div><div><i></i>La fondue</div></div>
+ <div class="cap" id="c0"><div class="k">Chalet-restaurant · Champlan · 1 650 m</div><h2>On allume la braise à 18 h.</h2><p>Raclette au feu de bois, fondue moitié-moitié, cinq vins du Valais.</p></div>
+ <div class="cap" id="cR"><div class="k">01 · La raclette</div><h2>Une assiette, puis une autre.</h2><p>Pommes de terre en robe des champs, cornichons, petits oignons, viande séchée.</p></div>
+ <div class="cap" id="cN"><div class="k">Toutes les sept minutes</div><h2>Raclée devant vous.</h2><p>Une demi-meule de Raclette du Valais AOP, chauffée face aux braises.</p><div class="price"><b>42 CHF</b>par personne, à discrétion</div></div>
+ <div class="cap" id="cF"><div class="k">02 · La fondue</div><h2>Moitié-moitié, pain de la veille.</h2><p>Gruyère et vacherin fribourgeois, un fond de blanc du Valais. Le pain de la veille tient mieux sur la fourchette.</p><div class="price"><b>36 CHF</b>par personne</div></div>
+ <div id="hint">Défiler<i></i></div>
+ <div id="bar"></div><div id="barI"></div>
+ <div id="load"><div>MEULE<p id="lp">0 %</p></div></div>
+</section>
+<section id="static" aria-label="Raclette et fondue">
+ <figure><img src="poster/hero.webp" alt="La demi-meule fondue"><figcaption><h2 style="font:44px Anton;margin:0;color:var(--jaune)">MEULE</h2><p>Raclette au feu de bois, fondue moitié-moitié, cinq vins du Valais.</p></figcaption></figure>
+ <figure><img src="poster/nappage.webp" alt="Une assiette de raclette nappée"><figcaption><h2 style="font:400 30px Fraunces;margin:0">Raclée devant vous.</h2><p>42 CHF par personne, à discrétion.</p></figcaption></figure>
+ <figure><img src="poster/fondue.webp" alt="Un cube de pain enrobé de fondue"><figcaption><h2 style="font:400 30px Fraunces;margin:0">Moitié-moitié, pain de la veille.</h2><p>36 CHF par personne.</p></figcaption></figure>
+</section>
+<section id="cave" aria-labelledby="hCave">
+ <div class="txt"><div class="k">03 · La cave</div><h2 id="hCave">Cinq vins du Valais.<br>Choisissez, tournez.</h2>
+  <p id="wName">Fendant</p><p id="wAoc">Fendant AOC Valais · 2025</p><p id="wNotes"></p><p id="wAcc"></p>
+  <div class="chips" id="chips" role="group" aria-label="Choisir un vin"></div></div>
+ <div class="bottle" id="bottle"><canvas id="bCv" role="img" aria-label="Bouteille de vin en rotation"></canvas><div class="rot">Glisser pour tourner la bouteille</div></div>
+</section>
+<section id="resa" aria-labelledby="hResa">
+ <div><h2 id="hResa">RÉSERVER<br>UNE TABLE</h2><p class="lead">Le chalet compte 38 couverts. La raclette se sert dès 18 h, la dernière meule part à 22 h.</p></div>
+ <form class="ticket" id="form" novalidate>
+  <div class="row"><label>Date<input type="date" id="fDate" required></label><label>Heure<select id="fTime"><option>18:00</option><option>18:30</option><option selected>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></label></div>
+  <div class="row"><label>Personnes<select id="fN"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label>Formule<div class="seg" id="fF"><button type="button" aria-pressed="true">Raclette</button><button type="button" aria-pressed="false">Fondue</button></div></label></div>
+  <div class="row"><label>Nom<input id="fName" autocomplete="name" required></label><label>Téléphone<input id="fTel" type="tel" autocomplete="tel" required></label></div>
+  <div class="cut"></div>
+  <div id="sumT" style="font:500 14px InterL;margin-bottom:16px"></div>
+  <button class="go" type="submit">Confirmer la table</button>
+  <p class="small">Démonstration : aucune réservation n'est réellement envoyée.</p>
+  <div id="ok" role="status"></div>
+ </form>
+</section>
+<footer><span>MEULE · Chalet-restaurant fictif, Champlan</span><span>Démonstration NB Digital · nbdigital.ch</span></footer>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/nb-seq.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, MOB=matchMedia('(max-width:760px)').matches;
+const fr=(dir,n)=>Array.from({length:n},(_,i)=>`seq/${dir}/${String(Math.floor(i/4)+1).padStart(3,'0')}.webp#${i%4}`);
+// ---------- séquences (bureau / mobile) ----------
+const D={hero:MOB?{dir:'hero_v',n:241,fit:'cover',bg:'#2B0610'}:{dir:'hero',n:241,fit:'cover',bg:'#2B0610'},
+ ing:{dir:'ingredients',n:193,fit:MOB?'width':'cover',zoom:1.75,focus:[.5,.42],bg:'#D7A64B'},
+ nap:{dir:'nappage2',n:241,fit:MOB?'width':'cover',zoom:1.75,focus:[.5,.42],bg:'#D7A64B'},
+ fon:MOB?{dir:'fondue_v',n:241,fit:'cover',bg:'#122823'}:{dir:'fondue',n:241,fit:MOB?'width':'cover',zoom:1.6,focus:[.5,.45],bg:'#122823'}};
+if(RM){initCave();initResa();return;}
+let loaded=0;const total=Object.values(D).reduce((a,d)=>a+d.n,0);const lp=$('#lp');
+const prog=()=>{loaded++;const p=loaded/total;lp.textContent=Math.round(p*100)+' %';if(loaded>=30&&!window.__started){window.__started=1;start();}};
+const S={};
+for(const [k,d] of Object.entries(D)){
+  const el={hero:'#sHero',ing:'#sIng',nap:'#sNap',fon:'#sFon'}[k];
+  // on étale le chargement : la scène 1 d'abord, les suivantes ensuite
+  S[k]={el:$(el),cfg:d,seq:null};
+}
+const mk=k=>{const s=S[k],d=s.cfg;let c=0;s.seq=new NBSeq(s.el,{frames:fr(d.dir,d.n),fit:d.fit,zoom:d.zoom,focus:d.focus||[.5,.5],bg:d.bg,onprogress:()=>{prog();}});};
+mk('hero');setTimeout(()=>mk('ing'),400);setTimeout(()=>mk('nap'),900);setTimeout(()=>mk('fon'),1500);
+// ---------- coulée de fromage (transition 1) ----------
+const dc=$('#drip'),dx=dc.getContext('2d');
+const fit=()=>{const r=Math.min(devicePixelRatio||1,2);dc.width=innerWidth*r;dc.height=innerHeight*r;};fit();addEventListener('resize',fit);
+const N=11,DR=Array.from({length:N},(_,i)=>({x:(i+.5)/N+(Math.sin(i*7.3)*.025),l:.35+.65*Math.abs(Math.sin(i*3.7+1)),w:.55+.4*Math.abs(Math.cos(i*2.1))}));
+function drip(p){const W=dc.width,H=dc.height;dx.clearRect(0,0,W,H);if(p<=0||p>=1)return;
+  const e=t=>t<0?0:t>1?1:t*t*(3-2*t);
+  const bot=-.15+1.55*e(p/.62), top=-.2+1.5*e((p-.48)/.52); // bord bas qui descend, puis bord haut qui suit
+  const g=dx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#F6D58A');g.addColorStop(.5,'#F0C25E');g.addColorStop(1,'#E2A43C');
+  dx.fillStyle=g;dx.beginPath();
+  // bord haut ondulé (la nappe glisse)
+  dx.moveTo(0,top*H);for(let i=0;i<=24;i++){const x=i/24;dx.lineTo(x*W,(top+Math.sin(x*9+p*6)*.012)*H);}
+  // bord bas : gouttes épaisses qui s'étirent
+  dx.lineTo(W,bot*H);
+  for(let i=N-1;i>=0;i--){const d=DR[i],cx=d.x*W,ww=W/N*d.w*.5,len=d.l*.22*H*e(p/.5);
+    const y0=bot*H;dx.lineTo(cx+ww*1.4,y0);dx.bezierCurveTo(cx+ww*.9,y0+len*.25,cx+ww,y0+len*.85,cx,y0+len);dx.bezierCurveTo(cx-ww,y0+len*.85,cx-ww*.9,y0+len*.25,cx-ww*1.4,y0);}
+  dx.lineTo(0,bot*H);dx.closePath();dx.fill();
+  // brillance crémeuse le long des gouttes
+  dx.save();dx.clip();const hl=dx.createLinearGradient(0,bot*H-80,0,bot*H+H*.25);hl.addColorStop(0,'rgba(255,248,225,0)');hl.addColorStop(.35,'rgba(255,248,225,.35)');hl.addColorStop(1,'rgba(255,248,225,0)');
+  dx.fillStyle=hl;dx.fillRect(0,0,W,H);
+  for(const d of DR){const cx=d.x*W;const r=dx.createRadialGradient(cx-8,bot*H+d.l*.15*H*e(p/.5),2,cx,bot*H+d.l*.15*H*e(p/.5),60);r.addColorStop(0,'rgba(255,255,240,.55)');r.addColorStop(1,'rgba(255,255,240,0)');dx.fillStyle=r;dx.fillRect(cx-70,0,140,H);}
+  dx.restore();}
+// ---------- mots monumentaux ----------
+const split=el=>{const t=el.textContent;el.innerHTML=[...t].map(c=>`<span>${c}</span>`).join('');return el.querySelectorAll('span');};
+const LM=split($('#wM')),LR=split($('#wR')),LF=split($('#wF'));
+gsap.set([LR,LF],{yPercent:115});gsap.set(['#wR','#wF'],{autoAlpha:0});gsap.set('.cap',{y:20});
+const st={hero:0,ing:0,nap:0,fon:0,drip:0,zoomA:1,zoomB:1,blur:0,scene:'hero'};
+const hud=$$('#hud div'),nav=$('#nav'),barI=$('#barI');
+function show(k){for(const n of ['hero','ing','nap','fon'])S[n].el.classList.toggle('on',n===k);}
+function render(){
+  const sc=st.drip>=.5&&st.ing<=0&&st.scene==='hero'?'ing':st.scene;
+  if(S.hero.seq)S.hero.seq.set(st.hero);if(S.ing.seq)S.ing.seq.set(st.ing);if(S.nap.seq)S.nap.seq.set(st.nap);if(S.fon.seq)S.fon.seq.set(st.fon);
+  drip(st.drip);
+  S.nap.el.style.transform=`scale(${st.zoomA})`;S.fon.el.style.transform=`scale(${st.zoomB})`;
+  const b=st.blur>0?`blur(${st.blur}px)`:'none';S.nap.el.style.filter=b;S.fon.el.style.filter=b;
+}
+function start(){
+  gsap.to('#load',{autoAlpha:0,duration:.6,delay:.2});show('hero');render();
+  gsap.from(LM,{yPercent:110,duration:1.1,stagger:.06,ease:'expo.out',delay:.3});gsap.to('#c0',{autoAlpha:1,y:0,duration:.9,delay:.9,ease:'power2.out'});
+  gsap.registerPlugin(ScrollTrigger);
+  const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#exp',pin:true,start:'top top',end:'+=1100%',scrub:.5,
+    }});
+  // tout se cale sur le temps réel de la timeline (et non sur le défilement brut, qui précède le lissage)
+  tl.eventCallback('onUpdate',()=>{const t=tl.time(),pr=t/tl.duration();barI.style.width=`calc(${pr*100}% - ${pr*72}px)`;
+      const k=t<10?0:t<19?1:t<28?2:3;hud.forEach((d,i)=>d.classList.toggle('on',i===k));
+      const sc=t<11.1?'hero':t<19?'ing':t<28.6?'nap':'fon';if(sc!==st.scene){st.scene=sc;show(sc);}
+      const dk=t>11.1&&t<28.6;nav.style.color=dk?'#3A2214':'#F1E7D5';nav.classList.toggle('dk',dk);render();});
+  // 1 · la meule chauffe et coule ; le mot recule quand la caméra s'approche
+  tl.to(st,{hero:1,duration:10},0)
+    .to('#hint',{autoAlpha:0,duration:.4},0).to('#c0',{autoAlpha:0,y:-16,duration:.8},.6)
+    .to('#wM',{scale:1.12,yPercent:-6,duration:6,ease:'power1.in'},0)
+    .to(LM,{yPercent:i=>-130-i*8,rotation:i=>[-6,4,-3,5,-4][i],duration:2,stagger:.12,ease:'power2.in'},6.6)
+  // 2 · une coulée de fromage traverse l'écran et révèle l'assiette
+    .to(st,{drip:1,duration:2.2,ease:'none'},9.6)
+    .set('#wM',{autoAlpha:0},10.4).set('#wR',{autoAlpha:1},10.9)
+    .to(LR,{yPercent:0,duration:1.1,stagger:.06,ease:'back.out(1.6)'},11.0)
+    .to(st,{ing:1,duration:7},11.2)
+    .to('#cR',{autoAlpha:1,y:0,duration:.8},12.4).to('#cR',{autoAlpha:0,y:-16,duration:.6},17.6)
+  // 3 · le nappage
+    .to(st,{nap:1,duration:9},19)
+    .to(LR,{yPercent:-120,duration:1,stagger:.04,ease:'power2.in'},20.2)
+    .to('#cN',{autoAlpha:1,y:0,duration:.8},23.4).to('#cN',{autoAlpha:0,y:-16,duration:.6},27.2)
+  // 4 · la caméra plonge dans le fromage, ressort dans la fondue
+    .to(st,{zoomA:5.5,blur:14,duration:1.6,ease:'power2.in'},27.4)
+    .set(st,{zoomB:5.5},28.6)
+    .to(st,{zoomB:1,blur:0,duration:1.8,ease:'power2.out'},29.0)
+    .to(st,{fon:1,duration:8.5},29.6)
+    .set('#wR',{autoAlpha:0},21.4).set('#wF',{autoAlpha:1},29.7)
+    .to(LF,{yPercent:0,duration:1,stagger:.06,ease:'back.out(1.6)'},29.8)
+    .to('#cF',{autoAlpha:1,y:0,duration:.8},33.2)
+    .to({},{duration:1.4},38.1);
+  window.__tl=tl;
+}
+// ---------- la cave ----------
+initCave();initResa();
+function initCave(){
+  const W=[{id:'fendant',name:'Fendant',aoc:'Fendant AOC Valais · 2025',notes:'Pierre humide, agrumes, finale saline.',acc:'Avec la raclette au feu de bois.',c:'#C9B470',bg:'#2a2210'},
+   {id:'johannisberg',name:'Johannisberg',aoc:'Johannisberg AOC Valais · 2024',notes:'Fruits jaunes, amande, texture ronde.',acc:'Avec la fondue moitié-moitié.',c:'#D7B35A',bg:'#2c200b'},
+   {id:'arvine',name:'Petite Arvine',aoc:'Petite Arvine AOC Valais · 2025',notes:'Pamplemousse, rhubarbe, finale saline.',acc:'Avec l’assiette valaisanne.',c:'#E2C76E',bg:'#262410'},
+   {id:'humagne',name:'Humagne Rouge',aoc:'Humagne Rouge AOC Valais · 2023',notes:'Fruits noirs, herbes alpines, épices.',acc:'Avec le plateau de fromages d’alpage.',c:'#7A1F2B',bg:'#2a0a12'},
+   {id:'cornalin',name:'Cornalin',aoc:'Cornalin AOC Valais · 2023',notes:'Cerise noire, poivre, structure généreuse.',acc:'Avec la côte de veau sur la braise.',c:'#6B1424',bg:'#240810'}];
+  const cv=$('#bCv'),cx=cv.getContext('2d'),cache={};let cur=0,ang=20,dispW=0,slide=0;
+  const sz=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;draw();};
+  const img=(w,i)=>{const k=w+Math.floor(i/4);if(cache[k])return cache[k];const im=new Image();im.decoding='async';im.src=`cave/${w}_${String(Math.floor(i/4)).padStart(2,'0')}.webp`;im.onload=()=>draw();cache[k]=im;return im;};
+  const pre=w=>{for(let i=0;i<41;i+=4)img(w,i);};
+  function draw(){cx.clearRect(0,0,cv.width,cv.height);const w=W[dispW].id;const i=Math.round(ang);const im=img(w,i);
+    if(im.complete&&im.naturalWidth){const s=Math.min(cv.width/560,cv.height/862);cx.globalAlpha=1-Math.abs(slide);const q=i%4;cx.drawImage(im,(q%2)*560,Math.floor(q/2)*862,560,862,(cv.width-560*s)/2+slide*cv.width*.6,(cv.height-862*s)/2,560*s,862*s);cx.globalAlpha=1;}}
+  const chips=$('#chips');chips.innerHTML=W.map((w,i)=>`<button type="button" aria-pressed="${i===0}"><em style="background:${w.c}"></em>${w.name}</button>`).join('');
+  function txt(i){const w=W[i];$('#wName').textContent=w.name;$('#wAoc').textContent=w.aoc;$('#wNotes').textContent=w.notes;$('#wAcc').textContent=w.acc;$('#cave').style.background=`radial-gradient(120% 90% at 70% 45%,${w.bg} 0%,#140a0b 60%,#0e0809 100%)`;}
+  function go(i){if(i===cur)return;const dir=i>cur?1:-1;cur=i;pre(W[i].id);chips.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    if(RM){dispW=i;txt(i);draw();return;}
+    gsap.timeline().to({},{duration:.38,onUpdate:function(){slide=-dir*this.progress();draw();}})
+      .add(()=>{dispW=i;txt(i);ang=dir>0?40:0;})
+      .to({},{duration:.5,onUpdate:function(){slide=dir*(1-this.progress());draw();}})
+      .to({a:ang},{a:20,duration:.9,ease:'power3.out',onUpdate:function(){ang=this.targets()[0].a;draw();}},'-=.5');
+    gsap.fromTo('#wName',{yPercent:60,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.6,delay:.3,ease:'power3.out'});}
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...chips.children].indexOf(b));});
+  // glisser = tourner la bouteille (41 angles rendus dans Blender)
+  let dn=null;const bt=$('#bottle');
+  bt.addEventListener('pointerdown',e=>{dn={x:e.clientX,a:ang};bt.setPointerCapture(e.pointerId);});
+  bt.addEventListener('pointermove',e=>{if(!dn)return;ang=Math.max(0,Math.min(40,dn.a-(e.clientX-dn.x)/9));draw();});
+  bt.addEventListener('pointerup',()=>dn=null);
+  addEventListener('keydown',e=>{if(!$('#cave').matches(':hover'))return;if(e.key==='ArrowRight')go(Math.min(4,cur+1));if(e.key==='ArrowLeft')go(Math.max(0,cur-1));});
+  // le défilement fait aussi tourner la bouteille, doucement
+  if(!RM&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.create({trigger:'#cave',start:'top bottom',end:'bottom top',onUpdate:s=>{if(!dn){ang=8+s.progress*24;draw();}}});}
+  txt(0);pre('fendant');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){W.forEach(w=>pre(w.id));o.disconnect();}},{rootMargin:'400px'}).observe($('#cave'));
+  addEventListener('resize',sz);setTimeout(sz,50);
+}
+function initResa(){
+  const d=$('#fDate'),t=new Date();t.setDate(t.getDate()+3);d.value=t.toISOString().slice(0,10);d.min=new Date().toISOString().slice(0,10);
+  const seg=$('#fF');seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sum();});
+  const sum=()=>{const f=seg.querySelector('[aria-pressed=true]').textContent;const dd=new Date($('#fDate').value+'T12:00');
+    const ds=isNaN(dd)?'':dd.toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long'});
+    const n=+$('#fN').value,pr=f==='Raclette'?42:36;$('#sumT').textContent=`${ds} · ${$('#fTime').value} · ${n} personnes · ${f} · ${n*pr} CHF estimés`;};
+  ['change','input'].forEach(ev=>$('#form').addEventListener(ev,sum));sum();
+  $('#form').addEventListener('submit',e=>{e.preventDefault();const nm=$('#fName'),tl=$('#fTel');
+    if(!nm.value.trim()||!tl.value.trim()){(nm.value.trim()?tl:nm).focus();(nm.value.trim()?tl:nm).style.borderColor='#4A0F1C';return;}
+    const ok=$('#ok');ok.style.display='block';ok.innerHTML='';const b=document.createElement('b');b.textContent='Table notée, '+nm.value.trim().split(' ')[0]+'.';ok.append(b,document.createTextNode('Dans un vrai site, vous recevriez maintenant une confirmation par SMS. Ici, rien n’est envoyé.'));
+    if(!RM)gsap.from(ok,{y:16,autoAlpha:0,duration:.6,ease:'power3.out'});});
+}
+})();
+</script>
+</body></html>

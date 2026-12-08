@@ -1,3 +1,2 @@
-# MEULE
-
-Site de démonstration NB Digital. MEULE est un restaurant fictif.
+# Studio NB Digital
+Skills, scripts et démo VAREL (montre fictive, rendus Blender).

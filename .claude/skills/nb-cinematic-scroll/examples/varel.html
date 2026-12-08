@@ -1,0 +1,137 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VAREL · Concept horloger</title>
+<meta name="description" content="VAREL, marque horlogère fictive : une montre en titane révélée, éclatée et configurée au défilement. Démonstration NB Digital.">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:InterL;src:url(fonts/Inter-Regular.otf);font-weight:400;font-display:swap}
+@font-face{font-family:InterL;src:url(fonts/Inter-Medium.otf);font-weight:500;font-display:swap}
+:root{--g:#08090A;--g2:#121416;--ti:#8E9298;--blanc:#EEECE6;--acier:#C9CCD1;--glacier:#9CC9E0;--ligne:rgba(238,236,230,.13)}
+*{box-sizing:border-box}html{background:var(--g)}body{margin:0;color:var(--blanc);font-family:InterL,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font-family:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:24px 40px;font:500 11px InterL;letter-spacing:.18em;text-transform:uppercase}
+nav .mark{font:400 21px Fraunces,serif;letter-spacing:.5em;margin-right:-.5em}
+nav a{text-decoration:none;margin-left:26px;opacity:.7}nav a:hover,nav a:focus-visible{opacity:1;color:var(--glacier)}
+#exp{position:relative;height:100svh;overflow:hidden;background:var(--g)}
+#seq{position:absolute;inset:0;width:100%;height:100%}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(8,9,10,.7) 100%);pointer-events:none}
+.st{position:absolute;z-index:5;max-width:min(360px,27vw);opacity:0;pointer-events:none;text-shadow:0 2px 22px #000,0 0 3px rgba(0,0,0,.9)}
+.st .n{font:500 10.5px InterL;letter-spacing:.24em;text-transform:uppercase;color:var(--glacier);margin-bottom:16px;display:flex;align-items:center;gap:12px}.st .n i{width:26px;height:1px;background:currentColor}
+.st h2{font:400 clamp(30px,3.4vw,54px)/1.04 Fraunces,serif;margin:0 0 14px;letter-spacing:-.01em}
+.st p{margin:0;font-size:15px;line-height:1.6;color:#B9BCC1}
+.L{left:40px;top:50%;transform:translateY(-50%)}.R{right:40px;top:50%;transform:translateY(-50%)}
+#brand{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:4;pointer-events:none}
+#brand h1{font:400 clamp(64px,12vw,220px)/1 Fraunces,serif;letter-spacing:.32em;margin:0 -0.32em 0 0}
+#brand p{font:500 11px InterL;letter-spacing:.34em;text-transform:uppercase;color:var(--ti);margin:18px 0 0}
+.scale{position:absolute;right:40px;bottom:30px;z-index:6;display:flex;gap:6px;align-items:flex-end}
+.scale i{display:block;width:1px;height:8px;background:var(--ligne)}.scale i.on{background:var(--glacier);height:16px}
+.idx{position:absolute;left:40px;bottom:30px;z-index:6;font:500 10.5px InterL;letter-spacing:.2em;text-transform:uppercase;color:var(--ti)}.idx b{color:var(--blanc);font-weight:500}
+#load{position:absolute;inset:0;z-index:30;background:var(--g);display:grid;place-items:center;font:400 18px Fraunces;letter-spacing:.5em;transition:opacity .6s}
+/* configurateur */
+#cfg{min-height:100svh;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;border-top:1px solid var(--ligne)}
+.shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.shot .sweep{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(238,236,230,.16) 48%,transparent 66%);transform:translateX(-120%);pointer-events:none}
+.panel{padding:0 5vw}
+.panel h2{font:400 clamp(32px,3vw,52px)/1.05 Fraunces,serif;margin:0 0 30px}
+fieldset{border:0;padding:0;margin:0 0 26px}legend{font:500 10.5px InterL;letter-spacing:.22em;text-transform:uppercase;color:var(--ti);margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--ligne)}
+.opts label{flex:1 1 33%;display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--ligne);cursor:pointer;font-size:14px;color:#B9BCC1}
+.opts input{appearance:none;width:12px;height:12px;border:1px solid var(--ti);border-radius:50%;margin:0}
+.opts input:checked{background:var(--glacier);border-color:var(--glacier)}.opts input:checked+span{color:var(--blanc)}
+.opts input:focus-visible{outline:2px solid var(--glacier);outline-offset:3px}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+/* présentation finale */
+#final{position:relative;min-height:100svh;display:grid;place-items:end start;overflow:hidden}
+#final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#final .t{position:relative;z-index:2;padding:0 40px 9vh;max-width:640px}
+#final .k{font:500 10.5px InterL;letter-spacing:.24em;text-transform:uppercase;color:var(--glacier)}
+#final h2{font:400 clamp(40px,5vw,86px)/1 Fraunces,serif;margin:14px 0 10px}
+#final p{color:#B9BCC1;margin:0 0 26px;font-size:15px}
+.btn{display:inline-block;padding:14px 24px;border:1px solid var(--blanc);text-decoration:none;font:500 11px InterL;letter-spacing:.2em;text-transform:uppercase}
+.btn:hover,.btn:focus-visible{background:var(--blanc);color:var(--g)}
+footer{display:flex;justify-content:space-between;padding:28px 40px;font-size:11px;color:var(--ti);border-top:1px solid var(--ligne)}
+#static{display:none}
+@media (prefers-reduced-motion:reduce){#exp{display:none}#static{display:block}.shot img,.opts label{transition:none}}
+@media (max-width:760px){nav{padding:18px}nav a{display:none}.st{max-width:none;left:20px!important;right:20px!important;top:auto!important;bottom:13svh;transform:none!important}
+ #cfg{grid-template-columns:1fr}.panel{padding:30px 20px 60px}.opts label{flex-basis:100%}#final .t{padding:0 20px 8vh}.scale{display:none}.idx{left:20px}}
+</style></head><body>
+<nav><span class="mark">Varel</span><div><a href="#exp">La montre</a><a href="#cfg">Configurer</a><a href="#final">Rendez-vous</a></div></nav>
+<section id="exp" aria-label="La montre Varel : révélation, rotation, éclaté, mécanisme">
+ <canvas id="seq" role="img" aria-label="La montre apparaît, tourne, se décompose et se reconstruit"></canvas><div class="vig"></div>
+ <div id="brand"><h1>VAREL</h1><p>Concept horloger · Genève</p></div>
+ <div class="st R" id="s1"><div class="n"><i></i>01 · Révélation</div><h2>D'abord, la lumière.</h2><p>Une boîte de 41 mm en titane, brossée sur les flancs, polie sur la lunette.</p></div>
+ <div class="st L" id="s2"><div class="n"><i></i>02 · Le profil</div><h2>L'épaisseur se mérite.</h2><p>La carrure galbée, la couronne cannelée, les cornes qui plongent vers le poignet.</p></div>
+ <div class="st R" id="s3"><div class="n"><i></i>03 · L'éclaté</div><h2>Chaque pièce sur son axe.</h2><p>Glace, aiguilles, cadran, platine, rouages, ponts, masse oscillante, fond.</p></div>
+ <div class="st L" id="s4"><div class="n"><i></i>04 · Le cœur</div><h2>Le balancier oscille, le spiral respire.</h2><p>Ponts à côtes droites, vis bleuies, rubis. Un mécanisme dessiné pour être regardé.</p></div>
+ <div class="st R" id="s5"><div class="n"><i></i>05 · L'assemblage</div><h2>Tout reprend sa place.</h2><p>Dans l'ordre inverse, au même axe.</p></div>
+ <div class="idx" aria-hidden="true"><b id="iN">01</b> / 05 <span id="iT" style="margin-left:12px">Révélation</span></div>
+ <div class="scale" id="scale" aria-hidden="true"></div>
+ <div id="load">VAREL</div>
+</section>
+<section id="static" aria-label="La montre Varel"><img src="cfg/noir_titane_cuir.webp" alt="Montre Varel, cadran noir, titane brossé, bracelet cuir" style="width:100%;display:block"></section>
+<section id="cfg" aria-labelledby="hCfg">
+ <div class="shot"><img id="cfgA" alt=""><img id="cfgB" alt="" style="opacity:0"><div class="sweep" id="sweep"></div></div>
+ <form class="panel" id="form" aria-label="Configurer la montre"><div class="st" style="position:static;opacity:1;max-width:none"><div class="n"><i></i>06 · La vôtre</div></div>
+  <h2 id="hCfg">Composez votre Monolithe.</h2>
+  <fieldset><legend>Cadran</legend><div class="opts">
+   <label><input type="radio" name="dial" value="noir" checked><span><span class="sw" style="display:inline-block;background:#0b0c0e;vertical-align:-2px"></span> Noir graphite</span></label>
+   <label><input type="radio" name="dial" value="ardoise"><span><span class="sw" style="display:inline-block;background:#33404b;vertical-align:-2px"></span> Ardoise</span></label>
+   <label><input type="radio" name="dial" value="glacier"><span><span class="sw" style="display:inline-block;background:#d3d8dc;vertical-align:-2px"></span> Blanc glacier</span></label></div></fieldset>
+  <fieldset><legend>Boîte</legend><div class="opts">
+   <label><input type="radio" name="case" value="titane" checked><span>Titane brossé</span></label>
+   <label><input type="radio" name="case" value="acier"><span>Acier poli</span></label>
+   <label><input type="radio" name="case" value="noir"><span>Titane noir</span></label></div></fieldset>
+  <fieldset><legend>Bracelet</legend><div class="opts">
+   <label><input type="radio" name="strap" value="cuir" checked><span>Cuir</span></label>
+   <label><input type="radio" name="strap" value="caoutchouc"><span>Caoutchouc</span></label>
+   <label><input type="radio" name="strap" value="titane"><span>Titane</span></label></div></fieldset>
+ </form>
+</section>
+<section id="final" aria-labelledby="hFin"><img id="finImg" alt="La montre configurée">
+ <div class="t"><div class="k">07 · Monolithe 41</div><h2 id="hFin">Noir graphite, titane brossé, cuir.</h2><p>Marque fictive créée pour une démonstration NB Digital. Aucune caractéristique technique réelle n'est revendiquée.</p><a class="btn" href="#cfg">Modifier la configuration</a></div>
+</section>
+<footer><span>VAREL · concept horloger fictif</span><span>Démonstration NB Digital · nbdigital.ch</span></footer>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/nb-seq.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,MOB=matchMedia('(max-width:760px)').matches;
+// ---------- configurateur (27 rendus Cycles, un par combinaison) ----------
+const NAMES={dial:{noir:'Noir graphite',ardoise:'Ardoise',glacier:'Blanc glacier'},case:{titane:'titane brossé',acier:'acier poli',noir:'titane noir'},strap:{cuir:'cuir',caoutchouc:'caoutchouc',titane:'bracelet titane'}};
+const pre={};const url=c=>`cfg/${c.dial}_${c.case}_${c.strap}.webp`;
+for(const d of ['noir','ardoise','glacier'])for(const c of ['titane','acier','noir'])for(const s of ['cuir','caoutchouc','titane']){const i=new Image();i.src=url({dial:d,case:c,strap:s});pre[i.src]=i;}
+let front=$('#cfgA'),back=$('#cfgB');
+function cfg(){const f=new FormData($('#form'));const c={dial:f.get('dial'),case:f.get('case'),strap:f.get('strap')};
+  const u=url(c),label=`${NAMES.dial[c.dial]}, ${NAMES.case[c.case]}, ${NAMES.strap[c.strap]}.`;
+  back.src=u;back.alt='Montre Varel : '+label;$('#finImg').src=u;$('#finImg').alt=back.alt;$('#hFin').textContent=label;
+  const swap=()=>{back.style.opacity=1;front.style.opacity=0;[front,back]=[back,front];};
+  if(back.complete)swap();else back.onload=swap;
+  if(!RM)gsap.fromTo('#sweep',{xPercent:-120},{xPercent:120,duration:.9,ease:'power2.inOut'});}
+$('#form').addEventListener('change',cfg);front.src=url({dial:'noir',case:'titane',strap:'cuir'});front.alt='Montre Varel : Noir graphite, titane brossé, cuir.';$('#finImg').src=front.src;
+if(RM)return;
+// ---------- séquence principale : A (révélation + rotation) → B (éclaté) → C (immersion) → C et B à l'envers (assemblage) ----------
+const fr=(d,n)=>Array.from({length:n},(_,i)=>`seq/${d}/${String(Math.floor(i/4)+1).padStart(3,'0')}.webp#${i%4}`);
+const FR=[...fr('A',120),...fr('B',150),...fr('C',72)];const N=FR.length;
+let ld=0;const seq=new NBSeq($('#seq'),{frames:FR,fit:MOB?'width':'cover',zoom:1.9,focus:[.5,.5],bg:'#08090A',win:36,onprogress:p=>{if(++ld===40){gsap.to('#load',{autoAlpha:0,duration:.6});}}});
+const sc=$('#scale');sc.innerHTML='<i></i>'.repeat(30);const ticks=[...sc.children];
+// position dans la séquence pour chaque temps de la timeline : aller 0→N, puis retour C→B (assemblage)
+const st={f:0};const A=120,B=150,C=72;
+function draw(){seq.set(st.f/(N-1));const k=Math.round(st.f/(N-1)*29);ticks.forEach((t,i)=>t.classList.toggle('on',i===k));}
+gsap.registerPlugin(ScrollTrigger);
+const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#exp',pin:true,start:'top top',end:'+=900%',scrub:.6}});
+tl.eventCallback('onUpdate',()=>{draw();const t=tl.time(),k=t<3?0:t<6?1:t<10?2:t<13?3:4;$('#iN').textContent='0'+(k+1);$('#iT').textContent=['Révélation','Le profil',"L'éclaté",'Le cœur',"L'assemblage"][k];});
+tl.to(st,{f:40,duration:3},0)                 // révélation : la lumière monte
+  .to('#brand',{autoAlpha:0,scale:.92,duration:1.6,ease:'power2.in'},.4)
+  .to('#s1',{autoAlpha:1,duration:.6},.9).to('#s1',{autoAlpha:0,duration:.5},2.6)
+  .to(st,{f:A-1,duration:3},3)                // rotation : profil, épaisseur, fond
+  .to('#s2',{autoAlpha:1,duration:.6},3.6).to('#s2',{autoAlpha:0,duration:.5},5.6)
+  .to(st,{f:A+B-1,duration:4},6)              // éclaté
+  .to('#s3',{autoAlpha:1,duration:.6},7.6).to('#s3',{autoAlpha:0,duration:.5},9.6)
+  .to(st,{f:N-1,duration:3},10)               // immersion vers le balancier
+  .to('#s4',{autoAlpha:1,duration:.6},10.8).to('#s4',{autoAlpha:0,duration:.5},12.6)
+  .to(st,{f:A,duration:4,ease:'power1.inOut'},13)   // assemblage : même axe, en sens inverse
+  .to('#s5',{autoAlpha:1,duration:.6},14).to('#s5',{autoAlpha:0,duration:.5},16.4)
+  .to({},{duration:.6},17);
+draw();window.__tl=tl;
+})();
+</script>
+</body></html>
