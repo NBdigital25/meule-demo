@@ -1,0 +1,401 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MEULE — Chalet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="MEULE, chalet-restaurant à 1 650 m à Champlan : raclette au feu de bois. Restaurant fictif, site de démonstration NB Digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/hero-s.webp" media="(max-width:760px)">
+<style>
+/* MEULE — tranche 1 : hero en profondeur, passage vers la raclette, raclage piloté par le scroll (24 états).
+   Une seule soirée : feu à gauche (~2 700 K), baie bleue au fond, table en mélèze devant. Typo : Fraunces (titres, un seul style), Inter (texte). */
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--nuit:#0b0806;--creme:#efe6d6;--encre:#22170f;--or:#d1ac72;--t2:rgba(239,230,214,.76);--t3:rgba(239,230,214,.55);--ligne:rgba(239,230,214,.18);
+--serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--g:max(5vw,20px);--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--nuit);color:var(--creme)}
+body{font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+header{position:fixed;inset:0 0 auto;z-index:30;padding:env(safe-area-inset-top,0px) max(var(--g),env(safe-area-inset-right,0px)) 0 max(var(--g),env(safe-area-inset-left,0px));display:flex;align-items:center;gap:28px;height:calc(76px + env(safe-area-inset-top,0px))}
+.logo{font:400 22px/1 var(--serif);letter-spacing:.2em;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:26px;font:500 14px var(--sans)}
+header nav a{text-decoration:none;color:var(--t2)}
+header nav a:hover{color:var(--creme)}
+@media (max-width:760px){header nav{display:none}}
+
+/* boutons : remplissage qui glisse, flèche qui avance */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:2px;border:1px solid rgba(239,230,214,.5);font:500 15px/1 var(--sans);text-decoration:none;color:var(--creme);background:none;overflow:hidden;isolation:isolate;cursor:pointer;transition:color .45s var(--ease),border-color .45s}
+.btn::before{content:'';position:absolute;inset:0;background:var(--creme);transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease);z-index:-1}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:left}
+.btn:hover,.btn:focus-visible{color:var(--encre);border-color:var(--creme)}
+.btn.main{background:var(--creme);color:var(--encre);border-color:var(--creme)}
+.btn.main::before{background:#fff}
+.btn i{font-style:normal;transition:transform .45s var(--ease)}
+.btn:hover i{transform:translateX(4px)}
+.btn.small{min-height:42px;padding:0 18px;font-size:14px}
+
+/* la scène fixée */
+#exp{position:relative;height:1000svh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--nuit)}
+#gl,#steam{position:absolute;inset:0;width:100%;height:100%;display:block}
+#steam{pointer-events:none}
+.fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.fg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;will-change:transform;transform-origin:70% 100%}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,8,6,.55) 0,rgba(11,8,6,0) 18%,rgba(11,8,6,0) 50%,rgba(11,8,6,.6) 100%);opacity:calc(1 - var(--hs,0) * .6)}
+.shade::after{content:'';position:absolute;inset:0;background:radial-gradient(85% 80% at 0% 100%,rgba(11,8,6,.92),rgba(11,8,6,.6) 42%,rgba(11,8,6,0) 74%);opacity:calc(1 - var(--hs,0))}
+
+.copy{position:absolute;left:max(var(--g),env(safe-area-inset-left,0px));right:var(--g);z-index:5}
+.heroTxt{bottom:clamp(64px,13vh,140px);max-width:640px}
+.racTxt{top:50%;transform:translateY(-50%);width:min(440px,30vw);left:auto;right:max(var(--g),env(safe-area-inset-right,0px))}
+.kick{font:500 13px/1.3 var(--sans);color:var(--or);margin:0 0 18px}
+.t1{font:400 clamp(38px,4.8vw,64px)/1.04 var(--serif);letter-spacing:-.015em;margin:0}
+.t2{font:400 clamp(32px,3.4vw,48px)/1.08 var(--serif);letter-spacing:-.012em;margin:0}
+.lead{font-size:clamp(16px,1.25vw,18px);color:var(--t2);margin:20px 0 0;max-width:30em}
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ln>span{display:block;will-change:transform}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{margin:26px 0 0;padding:0;border-top:1px solid var(--ligne)}
+.facts div{display:grid;grid-template-columns:7.5em 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--ligne);font-size:15px}
+.facts dt{color:var(--t3)}
+.facts dd{margin:0}
+.fx{will-change:transform,opacity}
+.racTxt::before{content:'';position:absolute;top:-100vh;bottom:-100vh;left:-6vw;right:calc(-1 * var(--g) - 20px);background:linear-gradient(270deg,rgba(11,8,6,.9) 0,rgba(11,8,6,.82) 55%,rgba(11,8,6,0));z-index:-1;opacity:var(--panel,0)}
+.hint{position:absolute;right:max(var(--g),env(safe-area-inset-right,0px));bottom:clamp(64px,13vh,140px);font:500 12px var(--sans);color:var(--t3);display:flex;align-items:center;gap:10px;z-index:5}
+.hint b{display:block;width:1px;height:42px;background:linear-gradient(var(--creme),transparent);animation:hint 2.4s var(--ease) infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (min-width:761px){.mprice{display:none}}
+@media (max-width:760px){
+ .heroTxt{bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+ .racTxt{top:calc(88px + env(safe-area-inset-top,0px));bottom:auto;transform:none;width:auto;left:var(--g);right:var(--g)}
+ .racTxt::before{inset:-200px -40px -90px -40px;background:linear-gradient(0deg,rgba(11,8,6,0),rgba(11,8,6,.88) 45%)}
+ .racTxt .acts{display:none}
+ .racTxt .facts{display:none}
+ .shade::after{background:linear-gradient(0deg,rgba(11,8,6,.92) 0,rgba(11,8,6,.7) 34%,rgba(11,8,6,0) 62%)}
+ .facts div{grid-template-columns:6.5em 1fr;font-size:14px;padding:9px 0}
+ .hint{display:none}
+ .acts .btn{flex:1 1 auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.hint b{animation:none}}
+
+.next{min-height:70svh;display:grid;place-items:center;text-align:center;padding:96px var(--g);border-top:1px solid var(--ligne)}
+.next p{color:var(--t3);max-width:34em;margin:14px auto 28px}
+footer{padding:40px var(--g) calc(40px + env(safe-area-inset-bottom,0px));color:var(--t3);font-size:13px;border-top:1px solid var(--ligne)}
+</style>
+
+<header>
+ <a class="logo" href="#exp" aria-label="MEULE, haut de page">MEULE</a>
+ <nav aria-label="Navigation"><a href="#raclette" data-go="raclette">La raclette</a><a href="#infos">Infos</a></nav>
+ <a class="btn small main" href="#reserver">Réserver</a>
+</header>
+
+<main>
+<section id="exp" aria-label="Le chalet et la raclette">
+ <div class="pin">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <img class="fb" id="fbA" alt="" aria-hidden="true"><img class="fb" id="fbB" alt="" aria-hidden="true"><img class="fb" id="fbC" alt="" aria-hidden="true">
+  <canvas id="steam" aria-hidden="true"></canvas>
+  <picture><source media="(max-width:760px)" srcset="img/fg_m.webp"><img class="fg" id="fg" src="img/fg_d.webp" alt="" aria-hidden="true"></picture>
+  <div class="shade"></div>
+
+  <div class="copy heroTxt" id="heroTxt">
+   <p class="kick fx">Chalet-restaurant · Champlan, Valais · 1 650 m</p>
+   <h1 class="t1"><span class="ln"><span>Raclette et fondue</span></span><span class="ln"><span>au feu de bois.</span></span></h1>
+   <p class="lead fx">Quarante couverts autour d'une cheminée, face à la vallée du Rhône. Ouvert du mercredi au dimanche, dès 18 h 30.</p>
+   <div class="acts fx"><a class="btn main" href="#reserver">Réserver une table</a><a class="btn" href="#raclette" data-go="raclette">Voir la raclette <i>↓</i></a></div>
+  </div>
+  <div class="hint" id="hint" aria-hidden="true"><b></b>Défiler</div>
+
+  <div class="copy racTxt" id="racTxt" aria-labelledby="hRac">
+   <p class="kick fx">La raclette</p>
+   <h2 class="t2" id="hRac"><span class="ln"><span>Raclée à votre table,</span></span><span class="ln"><span>devant la cheminée.</span></span></h2>
+   <p class="lead fx">Une demi-meule de Raclette du Valais AOP chauffe face aux braises. Le racleur repasse toutes les sept minutes, tant que vous en redemandez.</p>
+   <dl class="facts fx">
+    <div><dt>Fromage</dt><dd>Lait cru d'alpage, val d'Hérens</dd></div>
+    <div><dt>Avec</dt><dd>Pommes de terre en robe des champs, cornichons, oignons, viande séchée</dd></div>
+    <div><dt>Prix</dt><dd>42 CHF par personne, à discrétion</dd></div>
+   </dl>
+   <p class="lead fx mprice">42 CHF par personne, à discrétion.</p>
+   <div class="acts fx"><a class="btn main" href="#reserver">Réserver pour une raclette <i>→</i></a></div>
+  </div>
+ </div>
+ <span id="raclette" style="position:absolute;top:44%"></span>
+</section>
+
+<section class="next" id="reserver"><div>
+ <p class="kick">Suite du site</p>
+ <h2 class="t2">Fondue, cave, lieu et réservation</h2>
+ <p>Ces sections seront construites sur le même modèle une fois cette première partie validée. La cave existe déjà et sera raccordée à la même salle.</p>
+ <a class="btn" href="#exp">Revenir en haut</a>
+</div></section>
+<footer id="infos">MEULE · Alpage des Mayens 12, 1971 Champlan · Restaurant fictif, site de démonstration NB Digital.</footer>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOB = matchMedia('(max-width:760px)').matches;
+const touch = matchMedia('(hover: none)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const mix = (a, b, k) => a + (b - a) * k;
+
+// ---------- les trois plans photographiques, leurs cartes de profondeur ----------
+const S = MOB ? '-s' : '';
+const RAC = MOB ? 'img/rac/m/' : 'img/rac/d/';
+const SEQ = MOB ? { n: 24, W: 899, H: 1600, crop: [0, 250, 899, 1350], fire: [.03, .45], steam: [.59, .72] } : { n: 24, W: 1680, H: 944, crop: [0, 0, 900, 820], fire: [.06, .30], steam: [.445, .74] };
+const SRC = { A: `img/hero${S}.webp`, B: `img/wide${S}.webp`, C: RAC + 'base.webp', dA: 'img/d_hero.png', dB: 'img/d_wide.png', dC: 'img/d_close.png', mR: 'img/m_rac.png' };
+const load = src => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+
+// ---------- état ----------
+const st = { p: 0, pt: 0, mx: 0, my: 0, tx: 0, ty: 0, t0: performance.now(), intro: 0, vis: true, dirty: true };
+const exp = $('#exp');
+function progress() { const r = exp.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
+addEventListener('scroll', () => { st.pt = progress(); st.dirty = true; }, { passive: true });
+if (!RM && !touch) addEventListener('pointermove', e => { st.tx = (e.clientX / innerWidth) * 2 - 1; st.ty = (e.clientY / innerHeight) * 2 - 1; st.dirty = true; }, { passive: true });
+$$('[data-go="raclette"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const y = exp.offsetTop + (exp.offsetHeight - innerHeight) * .47; scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }));
+
+// ---------- chorégraphie : tout se lit dans p (0 → 1), rien n'avance sans le scroll ----------
+// cadrages : centre (u,v) dans l'image et zoom. Mobile : recadrages propres au portrait.
+const F = MOB ? {
+  A0: [.47, .55, 1.0], A1: [.24, .62, 1.10], B2: [.16, .64, 1.34], C0: [.42, .55, 1.14], C1: [.52, .55, 1.0]
+} : {
+  A0: [.5, .5, 1.0], A1: [.34, .57, 1.08], B2: [.18, .62, 1.55], C0: [.30, .46, 1.20], C1: [.60, .50, 1.08]
+};
+function scene(P) {
+  const s = {};
+  const p = Math.min(.8, P * 1.667);                       // première partie : hero -> passage -> plan rapproché net (inchangée)
+  s.q = seg(P, .47, .93);                                  // seconde partie : le raclage, état par état
+  const a = io(seg(p, .08, .34));                         // la caméra se lève, passe le verre, glisse vers la cheminée
+  const b = io(seg(p, .30, .58));                         // elle s'approche du racleur
+  const c = io(seg(p, .595, .665));                         // passage au plan rapproché, par la lumière du feu
+  s.A = [mix(F.A0[0], F.A1[0], a), mix(F.A0[1], F.A1[1], a), mix(F.A0[2], F.A1[2], a)];
+  s.A = [mix(s.A[0], F.B2[0], b), mix(s.A[1], F.B2[1], b), mix(s.A[2], F.B2[2], b)];
+  s.rac = io(seg(p, .16, .36));                           // le racleur entre dans le plan
+  const kc = io(seg(P, .33, .62));
+  s.C = [mix(F.C0[0], F.C1[0], kc), mix(F.C0[1], F.C1[1], kc), mix(F.C0[2], F.C1[2], eo(seg(P, .33, .56)))];
+  s.mixC = c;
+  s.lodA = 3.6 * io(seg(p, .46, .62));                    // la mise au point se perd en approchant
+  s.lodC = 3.6 * (1 - eo(seg(p, .63, .78)));              // et se retrouve sur le fromage
+  s.glow = .18 + 1.25 * Math.pow(Math.sin(Math.PI * seg(p, .52, .74)), 1.5); // éclat du feu pendant le passage
+  s.fgY = io(seg(p, .06, .32));                           // premier plan : il descend et sort du cadre
+  s.hero = seg(p, .05, .2);                               // texte du hero : sortie
+  s.rac1 = seg(P, .93, .97);                              // texte raclette : seulement une fois le raclage fini
+  s.rac2 = seg(P, .955, .99);
+  s.steam = seg(p, .62, .76) * (.45 + .9 * seg(s.q, .25, .55) * (1 - .5 * seg(s.q, .85, 1)));
+  return s;
+}
+
+// ---------- texte : lignes révélées par masque ----------
+const heroLn = $$('#heroTxt .ln>span'), racLn = $$('#racTxt .ln>span');
+const heroFx = $$('#heroTxt .fx'), racFx = $$('#racTxt .fx');
+function texts(s, intro) {
+  heroLn.forEach((el, i) => { const k = eo(clamp(intro * 1.6 - i * .18)); const out = io(clamp(s.hero * 1.4 - i * .12));
+    el.style.transform = `translateY(${(1 - k) * 110 - out * 110}%)`; });
+  heroFx.forEach((el, i) => { const k = eo(clamp(intro * 1.5 - .25 - i * .1)); const out = io(clamp(s.hero * 1.5 - .1 - i * .08));
+    el.style.opacity = k * (1 - out); el.style.transform = `translateY(${(1 - k) * 14 - out * 18}px)`; el.style.visibility = k * (1 - out) < .01 ? 'hidden' : ''; });
+  $('#hint').style.opacity = intro * (1 - clamp(s.hero * 4));
+  racLn.forEach((el, i) => { const k = io(clamp(s.rac1 * 1.5 - i * .25)); el.style.transform = `translateY(${(1 - k) * 110}%)`; });
+  racFx.forEach((el, i) => { const k = eo(clamp((i === 0 ? s.rac1 * 1.6 : s.rac2 * 1.7 - (i - 1) * .22)));
+    el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 16}px)`; el.style.visibility = k < .01 ? 'hidden' : ''; });
+  $('#racTxt').style.setProperty('--panel', clamp(s.rac1 * 1.4));
+  $('#racTxt').style.pointerEvents = s.rac2 > .5 ? '' : 'none';
+  $('#heroTxt').style.pointerEvents = s.hero < .3 ? '' : 'none';
+  $('.shade').style.setProperty('--hs', clamp(s.hero * 1.5));
+}
+
+// ---------- premier plan (rendu Blender) ----------
+const fg = $('#fg');
+function fgDraw(s) {
+  const k = s.fgY, par = RM ? 0 : 1;
+  const x = -st.mx * 22 * par, y = -st.my * 12 * par + k * innerHeight * .62 + (1 - eo(st.intro)) * 40;
+  fg.style.transform = `translate3d(${x}px,${y}px,0) scale(${1.03 + k * .32})`;
+  fg.style.opacity = (1 - clamp(k * 1.3 - .2)) * eo(clamp(st.intro * 1.4));
+}
+
+// ---------- WebGL : parallaxe par profondeur, mise au point, lumière du feu ----------
+const cv = $('#gl');
+const gl = cv.getContext('webgl2', { antialias: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
+let prog, U = {}, tex = {}, aspect = {};
+const VS = `#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = p * .5 + .5; uv.y = 1. - uv.y; gl_Position = vec4(p, 0., 1.); }`;
+const FS = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o;
+uniform sampler2D tA, tB, tC, dA, dB, dC, mR, sA, sB;
+uniform vec4 cr; uniform float fseq, hasSeq, parC; uniform vec2 fireC;
+uniform vec3 cA, cC; uniform vec2 res, mouse; uniform vec3 asp; uniform float rac, mixC, lodA, lodC, glow, flick, time, par;
+vec2 cover(vec2 u, vec3 c, float ia){ vec2 b = u - .5; float ca = res.x / res.y; if (ca > ia) b.y *= ia / ca; else b.x *= ca / ia; return c.xy + b / c.z; }
+vec2 keep(vec2 t, vec3 c, float ia){ return t; }
+float fire(vec2 t, vec2 f, float r){ vec2 d = (t - f) * vec2(1.6, 1.); return exp(-dot(d, d) / (r * r)); }
+void main(){
+  vec2 ta = cover(uv, cA, asp.x);
+  float da = texture(dA, ta).r; float db = texture(dB, ta).r;
+  vec2 offA = mouse * (mix(da, db, rac) - .42) * .016 * par / cA.z;
+  vec2 ua = ta + offA;
+  vec3 A = textureLod(tA, ua, lodA).rgb;
+  vec3 B = textureLod(tB, ua, lodA).rgb;
+  float m = texture(mR, ua).r * rac;
+  vec3 col = mix(A, B, m);
+  col += vec3(1., .5, .22) * fire(ua, vec2(.05, .62), .16) * (.10 + .12 * flick + .35 * glow);
+  if (mixC > 0.) {
+    vec2 tc = cover(uv, cC, asp.z);
+    float dc = texture(dC, tc).r;
+    vec2 uc = tc + mouse * (dc - .42) * .016 * par * parC / cC.z;
+    vec3 C = textureLod(tC, uc, lodC).rgb;
+    vec2 cu = (uc - cr.xy) / (cr.zw - cr.xy);
+    if (hasSeq > .5 && cu.x >= 0. && cu.y >= 0. && cu.x <= 1. && cu.y <= 1.) C = mix(texture(sA, cu).rgb, texture(sB, cu).rgb, fseq);
+    C += vec3(1., .5, .22) * fire(uc, fireC, .22) * (.10 + .12 * flick + .25 * glow);
+    col = mix(col, C, mixC);
+  }
+  col = mix(col, col * .55 + vec3(1., .66, .36) * .5, clamp(glow * .42, 0., .6) * (1. - .6 * length(uv - vec2(.2, .55))));   // le feu inonde l'image pendant le passage
+  col *= .985 + .03 * flick;
+  vec2 v = uv - .5; col *= 1. - dot(v, v) * .45;                                // vignettage léger
+  o = vec4(col, 1.);
+}`;
+function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
+function texOf(img, mip) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  if (mip) gl.generateMipmap(gl.TEXTURE_2D); return t;
+}
+function resize() {
+  const dpr = Math.min(MOB ? 2 : 1.5, devicePixelRatio || 1);
+  cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+  const sc = $('#steam'); sc.width = Math.round(innerWidth * Math.min(1.5, dpr)); sc.height = Math.round(innerHeight * Math.min(1.5, dpr));
+  st.dirty = true;
+}
+addEventListener('resize', resize);
+// un cadrage ne montre jamais le bord de l'image
+function fit(c, ia) { const ca = innerWidth / innerHeight; let hw = .5 / c[2], hh = .5 / c[2]; if (ca > ia) hh *= ia / ca; else hw *= ca / ia;
+  return [clamp(c[0], hw, 1 - hw), clamp(c[1], hh, 1 - hh), c[2]]; }
+
+let fallback = !gl;
+async function initGL() {
+  const imgs = await Promise.all(['A', 'B', 'C', 'dA', 'dB', 'dC', 'mR'].map(k => load(SRC[k]).then(i => [k, i])));
+  const I = Object.fromEntries(imgs);
+  if (fallback) { ['A', 'B', 'C'].forEach(k => { $('#fb' + k).src = I[k].src; }); return; }
+  prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  ['tA', 'tB', 'tC', 'dA', 'dB', 'dC', 'mR', 'sA', 'sB', 'cr', 'fseq', 'hasSeq', 'parC', 'fireC', 'cA', 'cC', 'res', 'mouse', 'asp', 'rac', 'mixC', 'lodA', 'lodC', 'glow', 'flick', 'time', 'par'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  const order = ['A', 'B', 'C', 'dA', 'dB', 'dC', 'mR'], names = ['tA', 'tB', 'tC', 'dA', 'dB', 'dC', 'mR'];
+  order.forEach((k, i) => { gl.activeTexture(gl.TEXTURE0 + i); texOf(I[k], i < 3); gl.uniform1i(U[names[i]], i); });
+  aspect = { A: I.A.width / I.A.height, B: I.B.width / I.B.height, C: I.C.width / I.C.height };
+  gl.uniform3f(U.asp, aspect.A, aspect.B, aspect.C);
+  gl.uniform1i(U.sA, 7); gl.uniform1i(U.sB, 8);
+  const c = SEQ.crop; gl.uniform4f(U.cr, c[0] / SEQ.W, c[1] / SEQ.H, c[2] / SEQ.W, c[3] / SEQ.H);
+  gl.uniform1f(U.parC, MOB ? 0 : 1); gl.uniform2f(U.fireC, SEQ.fire[0], SEQ.fire[1]);
+  seqLoad();
+}
+// ---------- le raclage : 24 états, chargés progressivement (d'abord ceux proches de la position actuelle) ----------
+const seq = new Array(SEQ.n).fill(null); let seqQ = [], seqBusy = 0, seqOn = false;
+function seqLoad() { seqOn = true; seqFill(); }
+function seqFill() { if (!seqOn) return; const cur = Math.round(scene(st.pt).q * (SEQ.n - 1));
+  seqQ = [...Array(SEQ.n).keys()].filter(i => !seq[i]).sort((a, b) => Math.abs(a - cur) - Math.abs(b - cur)); seqPump(); }
+function seqPump() { while (seqBusy < 3 && seqQ.length) { const i = seqQ.shift(); if (seq[i]) continue; seqBusy++;
+  load(RAC + 's' + String(i).padStart(2, '0') + '.webp').then(im => { gl.activeTexture(gl.TEXTURE9); seq[i] = texOf(im, false); st.dirty = true; })
+    .catch(() => {}).finally(() => { seqBusy--; seqPump(); }); } }
+addEventListener('scroll', () => { if (seqQ.length) seqFill(); }, { passive: true });
+function seqNear(i) { if (seq[i]) return i; for (let d = 1; d < SEQ.n; d++) { if (i - d >= 0 && seq[i - d]) return i - d; if (i + d < SEQ.n && seq[i + d]) return i + d; } return -1; }
+// fondu entre deux états voisins ; FADE < 1 raccourcit le fondu (moins de double silhouette en scroll très lent)
+const FADE = window.__FADE || .3;
+function seqBind(q) {
+  const x = q * (SEQ.n - 1), i0 = Math.floor(x), i1 = Math.min(SEQ.n - 1, i0 + 1);
+  let f = x - i0; f = clamp((f - .5) / FADE + .5);
+  const a = seqNear(i0), b = seqNear(i1);
+  if (q <= 0 || a < 0) { gl.uniform1f(U.hasSeq, 0); return; }
+  gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, seq[a]);
+  gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, seq[b >= 0 ? b : a]);
+  gl.uniform1f(U.hasSeq, 1); gl.uniform1f(U.fseq, (a === i0 && b === i1) ? f : (a === b ? 0 : f));
+}
+// repli sans WebGL 2 : les mêmes plans, en fondus
+function drawFallback(s) {
+  const put = (el, c, ia, op) => { el.style.opacity = op; el.style.objectPosition = `${c[0] * 100}% ${c[1] * 100}%`; el.style.transform = `scale(${c[2]})`; };
+  put($('#fbA'), s.A, 1.77, 1 - s.rac * .0); put($('#fbB'), s.A, 1.77, s.rac); put($('#fbC'), s.C, 1.77, s.mixC);
+}
+
+// ---------- vapeur au-dessus de l'assiette (plan rapproché) ----------
+const scv = $('#steam'), sx = scv.getContext('2d'); const puffs = [];
+function steamStep(s, dt, src) {
+  sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, scv.width, scv.height);
+  if (RM || s.steam <= 0) return; const k = scv.width / innerWidth;
+  if (puffs.length < 26 && Math.random() < dt * 9) puffs.push({ x: src[0] + (Math.random() - .5) * 60, y: src[1], r: 14 + Math.random() * 12, a: 0, life: 0, vx: (Math.random() - .5) * 8, sw: Math.random() * 6.28 });
+  sx.globalCompositeOperation = 'screen';
+  for (let i = puffs.length - 1; i >= 0; i--) {
+    const q = puffs[i]; q.life += dt; const L = q.life / 3.2; if (L >= 1) { puffs.splice(i, 1); continue; }
+    q.y -= dt * 34; q.x += dt * (q.vx + Math.sin(q.sw + q.life * 1.3) * 10); q.r += dt * 16;
+    const a = Math.sin(Math.PI * L) * .07 * s.steam;
+    const g = sx.createRadialGradient(q.x * k, q.y * k, 0, q.x * k, q.y * k, q.r * k);
+    g.addColorStop(0, `rgba(255,236,214,${a})`); g.addColorStop(1, 'rgba(255,236,214,0)');
+    sx.fillStyle = g; sx.beginPath(); sx.arc(q.x * k, q.y * k, q.r * k, 0, 6.283); sx.fill();
+  }
+}
+// position à l'écran d'un point de l'image rapprochée
+function toScreen(c, ia, u, v) { const ca = innerWidth / innerHeight; let bx = (u - c[0]) * c[2], by = (v - c[1]) * c[2]; if (ca > ia) by /= ia / ca; else bx /= ca / ia; return [(bx + .5) * innerWidth, (by + .5) * innerHeight]; }
+
+// ---------- boucle : ne dessine que si quelque chose change, et seulement quand la scène est visible ----------
+new IntersectionObserver(e => { st.vis = e[0].isIntersecting; }).observe(exp);
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (st.vis) {
+    st.intro = clamp((now - st.t0) / 1800);
+    const kp = RM ? 1 : 1 - Math.pow(.0009, dt);           // inertie douce du scroll
+    st.p += (st.pt - st.p) * kp;
+    const km = 1 - Math.pow(.02, dt);
+    let tx = st.tx, ty = st.ty;
+    if (touch && !RM) { const t = now / 1000; tx = Math.sin(t * .23) * .45; ty = Math.sin(t * .17 + 1) * .25; }  // tactile : très lente dérive
+    st.mx += (tx - st.mx) * km; st.my += (ty - st.my) * km;
+    const s = scene(st.p);
+    texts(s, RM ? 1 : st.intro); fgDraw(s);
+    const t = now / 1000, flick = .5 + .5 * (Math.sin(t * 7.3) * .5 + Math.sin(t * 13.1 + 1.7) * .3 + Math.sin(t * 2.1) * .2);
+    if (gl && prog) {
+      const cA = fit(s.A, aspect.A), cC = fit(s.C, aspect.C);
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2f(U.mouse, st.mx, st.my); gl.uniform1f(U.par, RM ? 0 : 1);
+      gl.uniform3f(U.cA, cA[0], cA[1], cA[2]); gl.uniform3f(U.cC, cC[0], cC[1], cC[2]);
+      gl.uniform1f(U.rac, s.rac); gl.uniform1f(U.mixC, s.mixC); gl.uniform1f(U.lodA, s.lodA + (1 - eo(st.intro)) * 2.2); gl.uniform1f(U.lodC, s.lodC);
+      gl.uniform1f(U.glow, s.glow - .18); gl.uniform1f(U.flick, RM ? .5 : flick); gl.uniform1f(U.time, t);
+      seqBind(s.q);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      steamStep(s, dt, toScreen(cC, aspect.C, SEQ.steam[0], SEQ.steam[1]));
+    } else if (fallback) drawFallback(s);
+  }
+  requestAnimationFrame(frame);
+}
+resize();
+initGL().catch(e => { console.error(e); fallback = true; initGL(); }).finally(() => { st.t0 = performance.now(); document.documentElement.classList.add('ready'); });
+st.pt = st.p = progress();
+requestAnimationFrame(frame);
+window.__meule = { st, scene };
+// ---------- mesure de performance (uniquement avec #perf dans l'adresse) ----------
+const runPerf = async () => {
+  const nav = performance.getEntriesByType('navigation')[0] || {};
+  let lcp = 0; try { new PerformanceObserver(l => l.getEntries().forEach(e => lcp = e.startTime)).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
+  let cls = 0; try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
+  const longs = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => longs.push(e.duration))).observe({ type: 'longtask', buffered: true }); } catch (e) {}
+  await new Promise(r => setTimeout(r, 400));
+  const H = exp.offsetHeight - innerHeight, t0 = performance.now(); let last = t0; const fr = [];
+  await new Promise(res => { const f = now => { fr.push(now - last); last = now; const u = (now - t0) / 9000; scrollTo(0, exp.offsetTop + H * Math.min(1, u)); u < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+  fr.shift(); const avg = fr.reduce((a, b) => a + b, 0) / fr.length, so = [...fr].sort((a, b) => a - b);
+  const kb = performance.getEntriesByType('resource').reduce((s, e) => s + (e.transferSize || e.encodedBodySize || 0), 0) / 1024;
+  const R = { 'Écran': `${innerWidth}×${innerHeight} @${devicePixelRatio}x`, 'WebGL 2': !!gl, 'Premier octet': Math.round(nav.responseStart || 0) + ' ms', 'Page prête': Math.round(nav.domContentLoadedEventEnd || 0) + ' ms',
+    'Plus grand affichage (LCP)': Math.round(lcp) + ' ms', 'Décalage de mise en page (CLS)': cls.toFixed(3), 'Tâches longues': longs.length + (longs.length ? ` (max ${Math.round(Math.max(...longs))} ms)` : ''),
+    'Images par seconde pendant le scroll': (1000 / avg).toFixed(1), 'Image la plus lente (95 %)': so[Math.floor(so.length * .95)].toFixed(1) + ' ms', 'Images > 33 ms': fr.filter(x => x > 33.4).length + ' / ' + fr.length, 'Poids transféré': Math.round(kb) + ' Ko' };
+  const d = document.createElement('pre'); d.style.cssText = 'position:fixed;left:16px;top:90px;z-index:99;background:rgba(0,0,0,.85);color:#9f9;font:13px/1.5 ui-monospace,monospace;padding:14px 16px;border-radius:4px;max-width:calc(100vw - 32px);white-space:pre-wrap';
+  d.textContent = 'MEULE — mesure ' + new Date().toLocaleString('fr-CH') + '\n' + Object.entries(R).map(([k, v]) => k + ' : ' + v).join('\n'); document.body.appendChild(d); window.__perf = R;
+};
+if (location.hash === '#perf') setTimeout(runPerf, 2500);
+addEventListener('keydown', e => { if (e.shiftKey && e.key === 'P') runPerf(); });
+let taps = []; $('.logo').addEventListener('click', () => { const n = performance.now(); taps = taps.filter(t => n - t < 1200); taps.push(n); if (taps.length >= 3) { taps = []; runPerf(); } });
+
+}
+</script>
